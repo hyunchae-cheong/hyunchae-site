@@ -12,7 +12,7 @@ window.T = {
 'Previous': ['이전', '前へ'], 'Next': ['다음', '次へ'], 'Close': ['닫기', '閉じる'],
 'Every now and then, I like to keep a scene on film.': ['가끔 필름 카메라로 장면을 남기는 걸 좋아합니다.', 'ときどき、フィルムカメラで風景を残すのが好きです。'],
 'Name': ['이름', 'お名前'], 'Email': ['이메일', 'メールアドレス'], 'Message': ['메시지', 'メッセージ'], 'Send': ['보내기', '送信'],
-'This is a design preview, so your message was not sent.': ['아직 시안이라 메시지가 전송되지 않았어요.', 'まだ確認用のページのため、メッセージは送信されていません。'], 'Sending…': ['보내는 중…', '送信中…'], 'Thank you. Your message has been sent.': ['감사합니다. 메시지를 보냈어요.', 'ありがとうございます。メッセージを送信しました。'], 'Sorry, the message could not be sent. Please try again in a moment.': ['죄송해요, 메시지를 보내지 못했어요. 잠시 후 다시 시도해 주세요.', '申し訳ありません。送信できませんでした。しばらくしてから、もう一度お試しください。'],
+'This is a design preview, so your message was not sent.': ['아직 시안이라 메시지가 전송되지 않았어요.', 'まだ確認用のページのため、メッセージは送信されていません。'], 'Sending…': ['보내는 중…', '送信中…'], 'This site uses cookies to count visits anonymously (Google Analytics).': ['이 사이트는 방문 통계를 익명으로 집계하기 위해 쿠키를 사용합니다(Google Analytics).', 'このサイトでは、アクセス数を匿名で集計するためにCookieを使用しています（Google Analytics）。'], 'Thank you. Your message has been sent.': ['감사합니다. 메시지를 보냈어요.', 'ありがとうございます。メッセージを送信しました。'], 'Sorry, the message could not be sent. Please try again in a moment.': ['죄송해요, 메시지를 보내지 못했어요. 잠시 후 다시 시도해 주세요.', '申し訳ありません。送信できませんでした。しばらくしてから、もう一度お試しください。'],
 
 /* About */
 'I explore how design can create new relationships and possibilities among people, communities, and society.': ['디자인이 사람과 지역, 사회 사이에 어떤 새로운 관계와 가능성을 만들어낼 수 있을지 탐구합니다.', 'デザインは、人と地域、社会のあいだにどんな新しい関係や可能性を生み出せるのか。それを探究しています。'],
