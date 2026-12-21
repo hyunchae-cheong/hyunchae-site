@@ -191,7 +191,7 @@ footer{padding:0 var(--gut) 36px;font-size:15px;color:var(--soft)}
 @media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="detail" hidden></main>
-<footer><a href="https://researchmap.jp/hyunchae">researchmap</a> &nbsp; <a href="https://www.linkedin.com/in/hyunchae-c-059a81133">LinkedIn</a><br>© Hyunchae Cheong<small class="cookie">This site uses cookies to count visits anonymously (Google Analytics).</small></footer>
+<footer><a href="https://researchmap.jp/hyunchae">researchmap</a> &nbsp; <a href="https://www.linkedin.com/in/hyunchae-c-059a81133">LinkedIn</a><br>© <span id="yr">2026</span> Hyunchae Cheong. All rights reserved.<small class="cookie">This site uses cookies to count visits anonymously (Google Analytics).</small></footer>
 <div id="guide" data-character="guide"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="marker" x="-3%" y="-20%" width="106%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .12" numOctaves="2" seed="4" result="a"/><feDisplacementMap in="SourceGraphic" in2="a" scale="4" xChannelSelector="R" yChannelSelector="G" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".003 .34" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.15" result="c"/><feComposite in="b" in2="c" operator="in"/></filter></svg>
 
@@ -313,6 +313,7 @@ addEventListener('scroll',where,{passive:true});where();addEventListener('hashch
 setTimeout(route,0);
 /* 문의 메일: Web3Forms로 보냅니다. 받는 주소는 페이지 어디에도 나오지 않고, 아래 키만 들어갑니다(공개해도 되는 키). 비워 두면 보내지 않습니다. */
 const FORM_KEY='866e1e51-6fa1-4656-8212-2c31380b12ed';
+try{document.getElementById('yr').textContent=new Date().getFullYear()}catch{}
 $('form').onsubmit=async e=>{e.preventDefault();const f=e.target,said=$('said'),btn=f.querySelector('button');
   if(!FORM_KEY){said.textContent=tr('This is a design preview, so your message was not sent.');return}
   if(f.botcheck.checked)return;
