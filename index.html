@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hyunchae Cheong</title>
+<meta name="claude:search" content="Portfolio website of designer, researcher and educator Hyunchae Cheong, in English, Korean and Japanese. The first screen draws a huge HYUNCHAE in overlapping grey marker strokes with p5.js, with a small hand-drawn character sitting inside the U; touching a letter strokes it again. Projects open into detail pages with photographs; also a biography, news and film photographs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hyunchae Cheong, designer, researcher and educator based in Japan. Visual communication, branding and social design.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hyunchae Cheong">
+<meta property="og:description" content="Hyunchae Cheong, designer, researcher and educator based in Japan. Visual communication, branding and social design.">
+<meta property="og:url" content="https://www.hyunchae.com/">
+<meta property="og:image" content="https://www.hyunchae.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--sun:#ffc414;--thin:200;--paper:#fcfbf8;--wash:#f4f3ef;--ink:#0b0b0b;--soft:#6e6e73;--line:#e5e3dd;--gut:max(4vw,16px);--f:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Hiragino Sans","Malgun Gothic","Noto Sans KR","Noto Sans JP","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--f);font-weight:700;margin:0;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4vw,48px)}
+p{margin:0}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.say{letter-spacing:-.012em;font:400 clamp(21px,2.1vw,29px)/1.35 var(--f);text-wrap:balance}
+/* 마우스를 올리면 글자가 떨리면서 얇아지고 회색이 됩니다. 얇기는 --thin (100~300) */
+.w i{font-style:normal;display:inline-block;white-space:pre;text-align:center}
+@keyframes buru{0%{transform:translate(calc(var(--x)*1px),-.6px) rotate(calc(var(--x)*var(--a)))}25%{transform:translate(-.5px,calc(var(--x)*.9px)) rotate(calc(var(--x)*var(--a)*-.7))}50%{transform:translate(.5px,.5px) rotate(calc(var(--x)*var(--a)*.5))}75%{transform:translate(calc(var(--x)*-.8px),-.4px) rotate(calc(var(--x)*var(--a)*-1))}}
+@media(hover:hover){:is(a,button):is(:hover,:focus-visible) .w,:is(a,button).w:is(:hover,:focus-visible){color:#3d3d3d;font-weight:var(--thin)}}
+@media(hover:hover){nav a.w:is(:hover,:focus-visible){color:var(--ink)!important}}
+@media(hover:hover){:is(a,button):is(:hover,:focus-visible) .w i,:is(a,button).w:is(:hover,:focus-visible) i{animation:buru .4s steps(1) infinite;animation-delay:var(--d)}}
+.rows li .uni{display:inline}.tt{text-decoration:none}.uni,.go1,footer a,.back,.ext{text-decoration:none;border-bottom:1px solid currentColor;line-height:1.3}
+
+/* 손가락으로 누르면 떨림 대신 노란색 */
+a,button{-webkit-tap-highlight-color:transparent}.tap,.tap .w,.tap .w *,.tap.w *{color:var(--sun)!important}#home{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* 큰 메뉴의 시작: 가로선과 큰 제목 */
+.major{border-top:2px solid var(--ink);margin:0 var(--gut);padding-top:clamp(18px,2.4vw,32px);margin-bottom:clamp(36px,5vw,72px)}
+.major h2{font-size:clamp(52px,9.5vw,136px);line-height:.95;letter-spacing:-.045em}
+/* 노란 밑줄: --p 가 0에서 1로 가면서 그려집니다 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w{position:relative}
+.t{position:relative;display:inline-block;isolation:isolate}
+.mark{position:absolute;z-index:-1;left:-.12em;right:-.18em;bottom:-.08em;height:.5em;--p:1}
+.draws .mark{--p:0}
+.mark svg{width:100%;height:100%;display:block;clip-path:inset(-20% calc(100% - var(--p)*100%) -20% 0);overflow:visible}.mark path{fill:none;stroke:#ffd02a;mix-blend-mode:multiply}
+.poke,.poke body *{cursor:pointer}
+#guide{position:fixed;inset:0;z-index:6;pointer-events:none}#guide canvas{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.tube{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:#111}.tube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.tube img{width:100%;height:100%;object-fit:cover;display:block}.play{position:absolute;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--ink);transition:background .2s}.play::after{content:'';position:absolute;left:24px;top:19px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}.tube:hover .play{background:var(--sun)}.tube:hover .play::after{border-left-color:var(--ink)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form button:disabled{opacity:.5;cursor:wait}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--gut);background:rgb(252 251 248/.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-size:15px;line-height:1;white-space:nowrap}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a{transition:color .25s}nav:has([aria-current]) a:not([aria-current]):not(:hover){color:#767676}
+header h1{font-size:15px;line-height:1;letter-spacing:0}
+nav{display:flex;gap:clamp(13px,2.4vw,30px)}
+header h1{margin-right:auto}.lang,.pick{background:#efede8;border-radius:999px}
+.lang{display:flex;gap:2px;padding:3px;margin-left:clamp(14px,3vw,40px)}
+.lang button{background:none;border:0;padding:0 9px;min-width:30px;height:28px;border-radius:999px;font-size:13px;line-height:28px;color:#5f5f64;transition:background .2s,color .2s}
+.lang button:hover{color:var(--ink);background:#e3e1db}.lang [aria-pressed=true],.lang [aria-pressed=true]:hover{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgb(0 0 0/.16)}
+.pick{display:none;position:relative;align-items:center;gap:4px;height:30px;padding:0 10px;margin-left:12px;color:var(--ink);font-size:13px;font-weight:700}
+.pick::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.pick select{position:absolute;inset:-7px 0;width:100%;height:44px;opacity:0;font-size:16px}
+.pick:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+:lang(ko){word-break:keep-all}:lang(ja){line-break:strict;word-break:auto-phrase}
+@media(max-width:560px){nav{gap:12px}.lang{margin-left:12px}.lang button{min-width:26px;padding:0 6px}}
+@media(max-width:500px){.lang{display:none}.pick{display:flex}}
+@media(max-width:430px){header,header h1{font-size:13px}nav{gap:clamp(6px,2.3vw,10px)}.pick{margin-left:8px;padding:0 7px;font-size:12px}.lang{display:none}.pick{display:flex}}
+@media(max-width:415px){header,header h1{font-size:12px}nav{gap:clamp(6px,2.1vw,9px)}.pick{font-size:11.5px}}
+@media(max-width:384px){header,header h1{font-size:11.5px}nav{gap:6px}.pick{margin-left:6px;padding:0 8px}.pick::after{display:none}}
+@media(max-width:345px){header,header h1{font-size:10.5px}nav{gap:4.5px}.pick{font-size:10.5px;padding:0 6px;margin-left:5px}}
+</style>
+<header><h1><a href="#home">HYUNCHAE</a></h1><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#news">News</a><a href="#contact">Contact</a></nav><div class="lang" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="ko" lang="ko" aria-label="한국어">한</button><button data-l="ja" lang="ja" aria-label="日本語">日</button></div><label class="pick"><span aria-hidden="true">EN</span><select id="pick" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label></header>
+
+<main id="site">
+<style>
+#home{position:relative;height:100svh;min-height:560px;max-height:1000px;overflow:hidden;touch-action:pan-y}
+@media(max-width:660px){#home{height:min(100svh,calc(100vw + 176px));min-height:0}}
+.stage{position:absolute;inset:60px 0 0}.stage canvas{display:block}
+.hi{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(28px,5vw,60px);pointer-events:none}
+.hi p{font-size:17px;max-width:30em;text-wrap:balance}
+</style>
+<section id="home">
+  <div class="stage" data-character="hero"></div>
+  <div class="hi"><p>Designer, researcher, and educator based in Japan.</p></div>
+</section>
+
+<style>
+#projects{margin-top:clamp(40px,6vw,90px)}
+article:last-child{margin-bottom:clamp(72px,9vw,130px)!important}
+article{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);margin-bottom:clamp(96px,15vw,220px)}
+.big{align-self:start;display:block;overflow:hidden}.big img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.big:hover img{transform:scale(1.025)}.big img{width:100%;height:auto;object-fit:cover}
+.txt{align-self:end;padding-right:var(--gut);display:grid;gap:18px;justify-items:start}
+article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+article:nth-child(even) .big{order:2}article:nth-child(even) .txt{padding:0 0 0 var(--gut)}
+.txt h3{font-size:clamp(26px,2.9vw,38px)}
+.txt small{font-size:15px;color:var(--soft);display:block;line-height:1.5}
+.more{grid-column:1/-1;order:3;display:flex;gap:14px;margin-top:14px;padding:0 var(--gut)}
+article:nth-child(odd) .more{padding-left:16vw}article:nth-child(even) .more{padding-right:16vw}
+.more img{flex:var(--r) 1 0;width:0;height:auto;aspect-ratio:var(--r);object-fit:cover}
+@media(max-width:640px){article,article:nth-child(even){grid-template-columns:minmax(0,1fr);row-gap:22px}article:nth-child(even) .big{order:0}.txt,article:nth-child(even) .txt{padding:0 var(--gut);order:1}article .more{padding-inline:var(--gut)!important;gap:8px;margin-top:0}}
+</style>
+<div class="major" id="projects"><h2 class="t">Projects<span class="mark"></span></h2></div>
+<section id="work" aria-label="Projects"></section>
+
+<style>
+.sec{padding:0 var(--gut);margin:0 auto clamp(110px,15vw,220px);max-width:1440px}
+.sub{font-size:clamp(22px,2vw,28px)}
+#wall{display:flex;flex-wrap:wrap;gap:32px 16px;margin-top:24px;align-items:flex-start}#wall::after{content:"";flex:1000 0 0}
+.tile{background:none;border:0;padding:0;text-align:left;flex:var(--r) 1 calc(var(--r)*190px)}
+.tile img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover}.tile span{display:block}
+.tile .pic{background:var(--wash)}.paper{mix-blend-mode:multiply}
+.tile b{display:block;font:700 15px/1.35 var(--f);margin-top:10px}
+.tile small{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.tile{flex-basis:calc(var(--r)*115px)}#wall{gap:24px 12px}}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:rgb(252 251 248/.95)}
+#card{display:grid;gap:6px;justify-items:start;padding:4px}#card img{width:100%;max-height:70vh;object-fit:contain}
+#card .go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%;padding:0 8px 8px}#card .go span{margin-right:auto}
+#card h3{font-size:26px;margin-top:10px}#card button{margin-top:10px;min-height:44px;padding:0 22px;border:0;border-radius:8px;background:var(--sun);font-weight:700}
+</style>
+<section id="archive" class="sec"><h2 class="sub">More projects</h2><div id="wall"></div></section>
+<dialog id="dlg" aria-labelledby="dt"><div id="card"></div></dialog>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:28px clamp(24px,5vw,80px)}
+.two>*{grid-column:2}.two>.name{grid-column:1;font-weight:700;font-size:clamp(21px,2.1vw,29px);line-height:1.35;letter-spacing:-.02em}
+.two p+p{margin-top:1em}.two p{max-width:64ch}.two .say{max-width:24em;margin-bottom:.9em}
+.two h3{font-size:21px;margin:44px 0 10px}
+.me{display:block;width:min(100%,232px);height:auto;margin:0 0 22px;border-radius:2px;background:var(--wash)}
+@media(max-width:640px){.me{width:148px;margin-bottom:16px}}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;font-size:16px;font-weight:400;letter-spacing:0}.links a{text-decoration:none;border-bottom:1px solid currentColor}
+.rows{list-style:none;margin:0;padding:0}
+.rows li,.rows a{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 20px}
+.rows li{padding:11px 0;border-top:1px solid var(--line);line-height:1.45}
+.rows a{text-decoration:none}
+.rows li>a{grid-column:1/-1}
+.rows time{color:var(--soft);font-size:15px}.rows b{font-weight:700;display:block}.rows small{font-size:15px;color:var(--soft)}
+.film{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);align-items:center}
+.film button{border:0;padding:0;background:none;display:block}.film img{width:100%;aspect-ratio:3/2;object-fit:contain}.film img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.film button:hover img{transform:scale(1.05)}
+.film .tall{justify-self:center;width:45%}.film .tall img{aspect-ratio:2/3}
+form{display:grid;gap:20px;max-width:520px;margin-top:8px}
+label{display:grid;font-size:15px;color:var(--soft)}
+input,textarea{font:400 17px/1.4 var(--f);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:46px;width:100%}
+form button{justify-self:start;min-height:48px;padding:0 30px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;transition:background .2s,color .2s}form button:is(:hover,:focus-visible,:active){background:var(--sun);color:var(--ink)}
+footer{padding:0 var(--gut) 36px;font-size:15px;color:var(--soft)}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.two>*,.two>.name{grid-column:1}.rows li,.rows a{grid-template-columns:minmax(0,1fr)}.film{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.film button:last-child{grid-column:2}}
+</style>
+<div class="major" id="about"><h2 class="t">About<span class="mark"></span></h2></div>
+<section class="sec two" aria-label="About"><p class="name"><img class="me" src="img/me.jpg" alt="Hyunchae Cheong" width="594" height="742" loading="lazy">Hyunchae Cheong<br><span lang="ko">정현채</span><br><span lang="ja">チョン・ヒョンチェ</span><span class="links"><a href="https://researchmap.jp/hyunchae">researchmap</a><a href="https://www.linkedin.com/in/hyunchae-c-059a81133">LinkedIn</a></span></p><div>
+  <p class="say">I explore how design can create new relationships and possibilities among people, communities, and society.</p>
+  <p data-h="bio">I am a Junior Associate Professor in the Faculty of Information Science and Collaborative Innovation at <a class="uni" href="https://www.nagano.ac.jp/">Nagano University</a>, where I teach and conduct research in visual communication and design. I hold a master’s degree in Design and a Ph.D. in Art from Tama Art University.</p>
+  <p>With a particular interest in social design and social innovation, I approach design practice as a mode of inquiry, through Research through Design and practice-based research.</p>
+  <h3>Experience</h3><ul class="rows" id="work-h"></ul><h3>Education</h3><ul class="rows" id="edu"></ul><h3>Exhibitions</h3><ul class="rows" id="shows"></ul>
+</div></section>
+<div class="major" id="news"><h2 class="t">News<span class="mark"></span></h2></div>
+<section class="sec two" aria-label="News"><ul class="rows" id="list"></ul></section>
+<!-- Photo 섹션: 지금은 숨김. 다시 보이게 하려면 아래 두 곳의 style="display:none"을 지우고, 메뉴에 <a href="#photo">Photo</a>를 다시 넣고, FN을 25로 바꾸세요. -->
+<div class="major" id="photo" style="display:none"><h2 class="t">Photo<span class="mark"></span></h2></div>
+<section class="sec" aria-label="Film photographs" style="display:none"><p class="say" style="margin-bottom:28px">Every now and then, I like to keep a scene on film.</p><div class="film" id="film"></div></section>
+<div class="major" id="contact"><h2 class="t">Contact<span class="mark"></span></h2></div>
+<section class="sec two" aria-label="Contact">
+  <form id="form"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label><label>Message<textarea id="f-msg" name="message" rows="3" required></textarea></label><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Send</button><p id="said" role="status"></p></form></section>
+</main>
+<style>
+.lead.whole,.pics img.paper{background:var(--wash)}#detail{padding:60px 0 0;min-height:100vh}#detail[hidden]{display:none}
+#detail .major{margin-top:0}#detail .major h2{font-size:clamp(40px,7.6vw,108px);overflow-wrap:anywhere}
+.back{display:inline-block;margin:0 var(--gut) 22px;padding-top:6px}
+.lead img{width:100%;height:auto;max-height:88vh;object-fit:cover}
+.lead.whole img{object-fit:contain;max-height:none;max-width:900px;margin:auto}
+.facts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(24px,6vw,96px);padding:clamp(32px,5vw,72px) var(--gut)}
+.facts p+p{margin-top:1em}.facts .say{margin-bottom:1em;max-width:22em}.facts p{max-width:62ch}
+.facts dl{margin:0;border-top:1px solid var(--line)}.facts dl div{padding:11px 0;border-bottom:1px solid var(--line)}.facts dt{font-size:14px;color:var(--soft)}.facts dd{margin:0}
+.ext{display:inline-block;margin-top:20px}
+.pics{display:flex;flex-wrap:wrap;gap:14px;padding:0 var(--gut)}
+.pics img{flex:var(--r) 1 calc(var(--r)*360px);width:0;min-width:min(100%,calc(var(--r)*230px));max-width:calc(var(--r)*640px);height:auto;aspect-ratio:var(--r);object-fit:cover}
+.film1{margin:0 0 14px;padding:0 var(--gut)}.film1 video,.film1 img{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#111}.film1 figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.next{display:block;text-decoration:none;margin:clamp(72px,10vw,150px) var(--gut) clamp(60px,8vw,110px);border-top:2px solid var(--ink);padding-top:20px}
+.next small{display:block;color:var(--soft);font-size:15px}.next b{display:block;font-size:clamp(32px,5vw,68px);letter-spacing:-.04em;line-height:1.1}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="detail" hidden></main>
+<footer><a href="https://researchmap.jp/hyunchae">researchmap</a> &nbsp; <a href="https://www.linkedin.com/in/hyunchae-c-059a81133">LinkedIn</a><br>© Hyunchae Cheong</footer>
+<div id="guide" data-character="guide"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="marker" x="-3%" y="-20%" width="106%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .12" numOctaves="2" seed="4" result="a"/><feDisplacementMap in="SourceGraphic" in2="a" scale="4" xChannelSelector="R" yChannelSelector="G" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".003 .34" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.15" result="c"/><feComposite in="b" in2="c" operator="in"/></filter></svg>
+
+<script src="lang.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* 고해상도 이미지: 지금 사이트(Wix)에 있는 원본을 불러옵니다. 원본을 img 폴더에 같은 이름으로 넣은 뒤 이 목록에서 그 줄을 지우면 img 폴더의 파일을 씁니다. */
+const FULL=true,BIG={}; // 사진은 모두 img 폴더의 원본에서 불러옵니다 (Wix를 해지해도 그대로)
+addEventListener('error',e=>{const m=e.target.tagName==='IMG'&&e.target.src.match(/([\w-]+)\.\w+$/);if(m&&/wixstatic/.test(e.target.src))e.target.src=`img/${m[1]}.jpg`},true);
+const src=n=>BIG[n]?`https://static.wixstatic.com/media/${BIG[n]}/v1/fit/w_${/^f\d/.test(n)?1400:2000},h_1600,q_90/${n}.${BIG[n].split('.').pop()}`:`img/${n}.jpg`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 대표 작품. id 주소(#work-id), t 제목, s 한 문장, k 종류, i 큰 이미지, m 첫 화면의 세부 이미지,
+   p 상세 페이지 글, d 정보, g 상세 페이지 사진 [파일, 가로/세로 비율], v 영상, u 링크 */
+const P=[
+{id:'port',t:'PORT',s:'A training center designed as a home port, with little sailors to show you around.',k:'Branding and environmental design, 2019',i:'port-main',m:[["port-a", 1.514], ["port-b", 1.508], ["port-c", 1.512]],
+ p:['Total branding for Shionogi’s education and training center and its dormitory. At the design consultancy kenma, working with the architects at Takenaka Corporation, I created the whole visual side of the project.','Everything starts from one idea: a home port. Each space in the building has its own theme, and I designed the graphics to fit each one, keeping Shionogi’s red as the main color and bringing in the feel of a harbor and its young crew. The signs and digital signage come from the same idea.'],
+ d:{'Date':'April to November 2019','Project type':'Total branding design, environmental design','Role':'Total branding, visual identity, signage and digital signage','Branding design':'kenma','Architecture':'Takenaka Corporation','Location':'Amagasaki, Hyogo, Japan'},g:[["port-a", 1.514], ["port-b", 1.508], ["port-c", 1.512], ["port-d", 1.504]],v:['port-v','video/port-film.mp4','3 minutes'],u:'https://www.shionogi.com/scd/jp/ja/company/port.html'},
+{id:'galaxy',t:'Galaxy 新生活',s:'Spring, without the usual cherry-blossom pink.',k:'Campaign direction, 2021',i:'galaxy-kv',
+ p:['A spring campaign for Samsung Electronics Japan, cheering on people as they start a new life. Customers who bought a Galaxy smartphone could enter for a chance to win the latest Galaxy wearables.','In Japan, spring campaigns for a new school year or a new job are usually covered in cherry-blossom pink. We wanted a fresh look that belonged to Galaxy alone.','I was the creative director in the mobile division of Samsung Electronics Japan. Working with the agencies, I created and directed the key visual and the other materials. The TV commercial led the campaign, which then spread to print and to stores in many formats. It launched on February 19, 2021.'],
+ y:['GDJYfHruOB0','gal-cm','TV commercial, 30 seconds'],
+ d:{'Year':'2021','Client':'Samsung Electronics Japan','Role':'Creative direction, key visual','Media':'TV commercial, print, in-store','Location':'Tokyo, Japan'},g:[["gal-1", 2.985], ["gal-3", 1.922], ["gal-2", 0.7]]},
+{id:'museum',t:'MUSEUM',s:'An imaginary brand for a way of living that doesn’t exist yet.',k:'Speculative design, 2018',i:'museum-show',m:[["mus-m", 1.949], ["mus-6", 1.414], ["mus-7", 1.414]],
+ p:['My Ph.D. graduation work at Tama Art University. It is a work of speculative design: a hypothesis about a new lifestyle, given a form people can see.','Working through visual communication, I created MUSEUM, an imaginary lifestyle brand, and designed everything it needed, from the symbol and logo to the screens. Then I showed the brand in an exhibition that included installation works. The thesis behind it is “A New Visual Communication Proposal in the age of shared value.”'],
+ d:{'Date':'December 2018','Project type':'Speculative design, visual communication, branding, exhibition, installation','Role':'Concept, brand design, exhibition and installation','Advisors':'Takuya Onuki, Akihito Kubota, Yoshiharu Hamada'},g:[["mus-3", 1.584], ["mus-4", 2.064], ["mus-1", 1.503], ["mus-2", 1.495], ["mus-6", 1.414], ["mus-7", 1.414], ["mus-5", 2.477], ["museum", 0.949]],u:'http://www.tamabi.ac.jp/graduate/exhibition2019/'},
+{id:'tuv',t:'TU.V',s:'Tube has Value.',k:'Upcycling design, 2013–2018',i:'tuv',m:[["tuv-1", 1.495], ["tuv-5", 1.336], ["tuv-3", 1.334]],
+ p:['TU.V combines “tube” and “value.” At Haeundae Beach in Busan, swim tubes carry advertising, and about 2,000 of them were thrown away after every summer. This material was too good to waste, so we turned it into things for everyday life, keeping the printed numbers and air valves just as they were.','This left me with two questions: how could good materials that are thrown away so easily be given a new life, and how could that idea reach many people? Rather than telling people to save nature, we wanted to catch their eye first with something beautiful. Once they are drawn in, they discover the story behind it, and that story is what moves them.','TU.V began as a project between two young designers, started while I was in the 5th class of the Korea Design Membership (KDM) at the Busan Design Center. I was in charge of the graphic design and the whole visual identity.','Our first show was at the Seoul Design Festival in 2013, where we proposed an eco lifestyle that starts with small actions.'],
+ d:{'Date':'March 2013 to December 2018','Project type':'Products, branding, event, art direction, graphic design','Role':'Graphic design, visual identity','Project team':'Hyunchae Cheong, Kiyeon Park'},g:[["tuv-1", 1.495], ["tuv-2", 1.495], ["tuv-3", 1.334], ["tuv-5", 1.336], ["tuv-4", 1.336], ["tuv-6", 1.783], ["tuv-7", 1.497]],u:'http://www.okchc37.wixsite.com/tuvlab'},
+{id:'tamabi',t:'#TAMABI_HAKASE',s:'Many fields of research, tied together by one hashtag.',k:'Art direction, 2017',i:'tam-2',m:[["tam-1", 1.495], ["tamabi", 0.767], ["tam-8", 1.495]],
+ p:['Challenge Art in Japan is an exhibition the Korean Cultural Center of the Korean Embassy in Japan has held since 2012. Its sixth edition, in 2017, was planned by the Ph.D. program at Tama Art University, with 13 Ph.D. students and two assistants from Korea, China, and Japan. I was the art director, in charge of the main visual and the look of the whole exhibition, and as one of the exhibiting artists, I also showed part of the work from my ongoing Ph.D. research.','Each of us worked in a different field. We needed one mark to tie those fields together, and that mark was the hashtag. The same sign runs through everything, from the posters and screens to a card that fits in your hand.','The exhibition ran for three weeks, together with a symposium on art schools and doctoral study, and was covered in the newspaper Toyo Keizai Nippo.'],
+ d:{'Date':'November 16 to December 8, 2017','Project type':'Art direction, poster design','Role':'Art direction, main visual, exhibiting artist','Place':'Gallery MI, Korean Cultural Center, Tokyo'},g:[["tam-1", 1.495], ["tam-3", 1.495], ["tamabi", 0.767], ["tam-9", 0.668], ["tam-4", 1.495], ["tam-5", 1.495], ["tam-6", 1.495], ["tam-7", 1.495], ["tam-8", 1.495]],u:'http://www.tamabi.ac.jp/graduate/tamabi_hakase/'},
+{id:'kattobashi',t:'KATTOBASHI THINK',s:'It all starts with a very big NO.',k:'Campaign design, 2016',i:'kattobashi',
+ p:['My master’s graduation work. Heizaemon, a chopstick maker in Fukui, makes Kattobashi, chopsticks made from broken wooden baseball bats. In Japan, many people carry their own chopsticks, called my-hashi, instead of using disposable ones. Kattobashi takes that idea one step further, giving wood that would have been thrown away a second life as chopsticks you keep and use every day. I rebranded Kattobashi and created an advertising campaign that ties its story to my-hashi culture. Taking a real product as its subject, the work proposes how its story could be told.','The message is simple: stop wasting nature. To keep it short and clear, I put it into one word, NO, and shaped it into a graphic that brings out both wood, for nature, and an exclamation mark, for emotion. The posters, graphic elements, and ads were shown in an exhibition.'],
+ d:{'Date':'November 2016','Project type':'Rebranding, art direction, poster design, advertising','Product':'Kattobashi, Heizaemon'},g:[["kat-1", 1.871], ["kat-2", 0.767]]},
+{id:'gakum',t:'84th Gakum',s:'Handwriting and drawings, made by hand on paper.',k:'Illustration exhibition, 2017',i:'gakum-main',m:[["gak-1", 1.657]],
+ p:['I took part in the 84th Gakum exhibition, “Fill Colorful Sympathy on the Moment,” at LUDA in Seoul.','Every piece was drawn directly on paper with colored pencils, markers, and pencils, with handwritten words and drawings sharing each sheet.'],
+ d:{'Date':'July 2017','Project type':'Illustration, hand lettering, exhibition','Place':'LUDA, Seoul'},g:[["gak-1", 1.657]],u:'https://www.facebook.com/theGAKUM/'}
+];
+/* 작은 작품 중 상세 페이지가 있는 것 */
+const Q=[
+{id:'toppogi',t:'7080 TOPPO-GI',s:'A tteokbokki restaurant, from the fork in its logo to the storefront.',k:'Brand identity and store design, 2014',i:'toppogi',p:['Brand identity for the tteokbokki restaurant Nanamaru Hachimaru TOPPO-GI.'],d:{'Date':'September 2014','Project type':'Brand identity, store design, environment'},g:[["top-1", 1.237]]},
+{id:'alessio',t:'Alessio Riva',s:'A shoe shop with a wall that follows you.',k:'Retail design, 2012',i:'alessio',p:['A handmade shoe shop, designed in a retail design workshop at Delft University of Technology. Shoe icons drift across a media wall, follow whoever comes near, then gather into the logo.'],d:{'Date':'July 2012','Project type':'Design planning, graphic design, space, retail','Team':'Hyelin Lee, Byungmin Bae, Eunyoung Jeong, Hyunchae Cheong, Tarkyung Lee','Location':'Netherlands'},g:[]},
+{id:'grazie',t:'Grazie',s:'A souvenir shop that starts with a city’s empty cans.',k:'Campaign design, 2013',i:'grazie',p:['A project with experientia from Make Smart City, a workshop in Italy. Empty cans collected around the city become souvenirs, sold from a shop in a shipping container.'],d:{'Date':'July 2013','Project type':'Smart interventions in public spaces, offices, and services, graphic design','Team':'Hyunchae Cheong, Hyesu Kim, Jiyoung Park, Tongin Lee, Daehyun Jo','Location':'Italy'},g:[]},
+{id:'adstars',t:'AD STARS 2015',s:'Judge’s Special Prize, Young Stars.',k:'Award, 2015',i:'ad-1',p:['We won the Judge’s Special Prize at the Young Stars AD Competition with Samsung 2015, as team TAU.'],d:{'Year':'2015','Team':'Hyunchae Cheong, Kei Kobayashi, Nana Fukasawa (Tama Art University)'},g:[["adstars", 0.829]]}
+];
+const brush='<span class="mark"></span>';
+const RATIO={"port-main":2.16,"museum-show":1.511,"tam-2":1.494,"tuv":1.494,"galaxy-kv":1.417,"gakum-main":1.0,"kattobashi":1.484}; // 큰 사진의 가로세로 비율: 사진이 열리기 전에도 자리를 잡아 둡니다
+$('work').innerHTML=P.map((p,n)=>`<article><a class="big" href="#work-${p.id}" tabindex="-1"><img src="${src(p.i)}" alt="${esc(p.t)}" loading="${n?'lazy':'eager'}" style="aspect-ratio:${RATIO[p.i]||1.5}"></a><div class="txt"><h3 class="t"><a class="tt" href="#work-${p.id}">${esc(p.t).replace("_","_<wbr>")}</a>${brush}</h3><p class="say">${esc(p.s)}</p><small>${esc(p.k)}</small><a class="go1" href="#work-${p.id}">View project</a></div>${p.m?`<div class="more">${p.m.map(([i,r])=>`<img src="${src(i)}" alt="" style="--r:${r}" loading="lazy">`).join('')}</div>`:''}</article>`).join('');
+/* 마커 밑줄: 오른쪽으로 한 번, 왼쪽으로 한 번, 다시 한 번 쓱쓱 */
+const ink=(m,i=0)=>{const b=m.getBoundingClientRect(),W=b.width,H=b.height;if(!W)return;const n=v=>(v*H).toFixed(1),x=v=>(v*W).toFixed(1),k=i%2?1:-1;
+  m.innerHTML=`<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" aria-hidden="true"><g filter="url(#marker)"><path stroke-width="${n(.5)}" stroke-opacity=".9" d="M${x(.004)} ${n(.36)}Q${x(.5)} ${n(.2+.05*k)} ${x(.99)} ${n(.27)}"/><path stroke-width="${n(.46)}" stroke-opacity=".75" d="M${x(1.012)} ${n(.54)}Q${x(.45)} ${n(.62-.05*k)} ${x(-.008)} ${n(.72)}"/><path stroke-width="${n(.2)}" stroke-opacity=".5" d="M${x(.06)} ${n(.86)}Q${x(.4)} ${n(.8)} ${x(.72+.1*k)} ${n(.84)}"/></g></svg>`};
+let late;addEventListener('resize',()=>{clearTimeout(late);late=setTimeout(()=>document.querySelectorAll('.mark').forEach(ink),150)});
+document.querySelectorAll('.mark').forEach(ink);
+
+const A=[['toppogi',748/238,'7080 TOPPO-GI','Brand identity and store design, 2014'],['nori',374/467,'서울맛김','Package design'],['omiya',374/343,'OMIYATENGITEN','Album jacket design'],['agrifood',374/316,'농식품브랜드 홍보마케팅','Book cover design'],['meditation',374/415,'나를찾아, 행복을 주는 명상','Book cover design'],['sand',330/469,'No more time to see sand beach','Poster design'],['gogo',374/301,'ごごチキン','Brand identity'],['weaning',374/343,'위닝푸드','Brand identity renewal'],['banya',374/376,'BAN-YA','Editorial design'],['appuchima',374/246,'APPUCHIMA','Brand identity'],['mynest',374/276,'MY NEST','Brand identity'],['namhae',374/263,'남해 무지개 명상센터','Brand identity'],['alessio',0.76,'Alessio Riva','Retail design, 2012'],['grazie',0.752,'Grazie','Campaign design, 2013'],['ad-1',1,'AD STARS 2015','Judge’s Special Prize, 2015'],['arigato',1,'いつもありがとう。','Illustration'],['postcard',1.336,'손글씨엽서','Hand lettering']];
+$('wall').innerHTML=A.map(([i,r,t,k],n)=>`<button class="tile" data-n="${n}" style="--r:${r.toFixed(3)}"><span class="pic"><img class="${/weaning|gogo|mynest|namhae|nori|alessio|grazie/.test(i)?'paper':''}" src="${src(i)}" alt="" loading="lazy"></span><b>${t}</b><small>${k}</small></button>`).join('');
+$('wall').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const [i,,t,k]=A[b.dataset.n],more=Q.find(q=>q.t===t);if(more){location.hash='work-'+more.id;return}$('card').innerHTML=`<img src="${src(i)}" alt="${t}"><h3 id="dt">${t}</h3><p>${k}</p><button>Close</button>`;delete $('card').dataset.film;($('dlg').showModal(),speak($('dlg')))};
+$('dlg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.go){film(at+ +b.dataset.go);$('card').querySelector(`[data-go="${b.dataset.go}"]`).focus()}else if(b||e.target===$('dlg'))$('dlg').close()};
+$('dlg').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&$('card').dataset.film)film(at+d)};
+
+/* 상세 페이지: 주소가 #work-port 처럼 바뀌면 그 작품을 보여줍니다 */
+const all=[...P,...Q],paper=n=>/^(mus-[345m]|gal-[13]|alessio|grazie|adstars)$/.test(n)?' class="paper"':'';let keep=0,jump=false,was=null;
+document.querySelectorAll('header a').forEach(a=>a.addEventListener('click',()=>{jump=true}));
+function route(){
+  const id=(location.hash.match(/^#work-([a-z0-9]+)$/)||[])[1],n=all.findIndex(p=>p.id===id),p=all[n];
+  if(!p){
+    if(was===null)return;was=null;$('detail').hidden=true;$('detail').innerHTML='';$('site').hidden=false;document.body.classList.remove('open');document.title=home;
+    const to=jump&&location.hash.length>1&&document.querySelector(location.hash);jump=false;
+    document.querySelectorAll('.mark').forEach(ink);if(to)to.scrollIntoView({behavior:'instant'});else scrollTo({top:location.hash==='#home'?0:keep,behavior:'instant'});where();return;
+  }
+  if(was===null)keep=scrollY;was=id;jump=false;
+  const nx=all[(n+1)%all.length];
+  $('detail').innerHTML=`<a class="back" href="#projects">All projects</a><div class="major"><h2 class="t">${esc(p.t).replace('_','_<wbr>')}${brush}</h2></div>
+  <div class="lead${p.g.length?'':' whole'}"><img src="${src(p.i)}"${paper(p.i)} alt="${esc(p.t)}"></div>
+  <div class="facts"><div><p class="say">${esc(p.s)}</p>${p.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div><dl>${Object.entries(p.d).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${p.u?`<a class="ext" href="${esc(p.u)}">Visit project site</a>`:''}</div></div>
+  ${p.v?`<figure class="film1">${FULL?`<video controls preload="none" playsinline poster="${src(p.v[0])}" src="${p.v[1]}"></video><figcaption>Film, ${p.v[2]}</figcaption>`:`<a href="${p.v[1]}"><img src="${src(p.v[0])}" alt="Aerial view of the building, still from the film"></a><figcaption><a href="${p.v[1]}">Watch the film</a>, ${p.v[2]}</figcaption>`}</figure>`:''}
+  ${p.y?`<figure class="film1 yt">${FULL?`<div class="tube"><iframe src="https://www.youtube-nocookie.com/embed/${p.y[0]}?rel=0" title="${esc(p.t)}, ${esc(p.y[2])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>${esc(p.y[2])}</figcaption>`:`<a class="tube" href="https://www.youtube.com/watch?v=${p.y[0]}" target="_blank" rel="noopener"><img src="${src(p.y[1])}" alt="${esc(p.t)}"><span class="play" aria-hidden="true"></span></a><figcaption><a href="https://www.youtube.com/watch?v=${p.y[0]}" target="_blank" rel="noopener">Watch on YouTube</a>, ${esc(p.y[2])}</figcaption>`}</figure>`:''}
+  <div class="pics">${p.g.map(([i,r])=>`<img src="${src(i)}"${paper(i)} alt="${esc(p.t)}" style="--r:${r}" loading="lazy">`).join('')}</div>
+  <a class="next" href="#work-${nx.id}"><small>Next project</small><b>${esc(nx.t)}</b></a>`;
+  $('detail').querySelectorAll('.back,.ext,.next b').forEach(buru);speak($('detail'));
+  $('site').hidden=true;$('detail').hidden=false;$('detail').querySelectorAll('.mark').forEach(ink);document.body.classList.add('open');document.title=p.t+', Hyunchae Cheong';scrollTo({top:0,behavior:'instant'});where();
+}
+const home=document.title;
+const rows=a=>a.map(([d,t,p,u])=>{const x=`<time>${d}</time><span><b>${t}</b><small>${p}</small></span>`;return `<li>${u?`<a href="${u}">${x}</a>`:x}</li>`}).join('');
+$('work-h').innerHTML=rows([['2026.04–present','Junior Associate Professor','Faculty of Information Science and Collaborative Innovation, <a class="uni" href="https://www.nagano.ac.jp/">Nagano University</a>'],['2022.04–2026.03','Assistant Professor','<a class="uni" href="https://graduate.tamabi.ac.jp/">Graduate School of Art and Design, Tama Art University</a>'],['2019.12–2022.04','Creative Director','<a class="uni" href="https://www.samsung.com/jp/">Samsung Electronics Japan</a>'],['2019.04–2019.11','Designer','<a class="uni" href="https://kenma.co/">Kenma Inc.</a>'],['2014.03–2019.03','Freelance Graphic Designer',''],['2012.03–2014.02','KDM 5th','<a class="uni" href="https://www.kidp.or.kr/">Korea Institute of Design Promotion (KIDP), Busan</a>']]);
+$('edu').innerHTML=rows([['2016.04–2019.03','Ph.D. in Art','<a class="uni" href="https://www.tamabi.ac.jp/">Tama Art University</a>, Japanese Government (MEXT) Scholarship'],['2014.04–2016.03','Master’s Degree in Design','<a class="uni" href="https://www.tamabi.ac.jp/">Tama Art University</a>, Japanese Government (MEXT) Scholarship'],['2009.03–2013.02','Bachelor’s Degree in Design','<a class="uni" href="https://www.tu.ac.kr/">Department of Visual Design, Tongmyong University, Busan</a>']]);
+$('shows').innerHTML=rows([[2026,'NA (EGO), Narratives of Memory','Galerie Chêne, Tokyo'],[2024,'Where the First Breeze of Design Touches','Tokyo Midtown Design Hub, Tokyo'],[2022,'Design Anthropology Declaration!','TUB, Tokyo'],[2021,'NA (EGO), Exclusively Personal Stories','3331 Arts Chiyoda, Tokyo'],[2020,'International Invitational Exhibition 2020','KWVD'],[2019,'Ph.D. Graduation Exhibition 2019','Tama Art University, Tokyo'],[2017,'Challenge Art in Japan 2017','KOCIS, Tokyo'],[2017,'International Student Fair Program','ACT, Tokyo'],[2017,'84th Gakum, Fill Colorful Sympathy on the Moment','LUDA, Seoul'],[2015,'Eco-Expo Korea 2015, TU.V','COEX, Seoul'],[2015,'Upcycle 2nd Birthday, TU.V','Hyundai, Seoul'],[2013,'Seoul Design Festival 2013, TU.V','COEX, Seoul'],[2012,'Seoul Design Festival 2012, Team Andamiro','COEX, Seoul']]);
+/* 필름 사진: img/f01.jpg 부터 순서대로. 장수를 늘리면 FN만 바꾸면 됩니다. */
+const FN=0,ff=n=>'f'+String(n).padStart(2,'0');let at=1;
+$('film').innerHTML=Array.from({length:FN},(_,k)=>`<button data-f="${k+1}"${k===21?' class="tall"':''} aria-label="Film photograph ${k+1} of ${FN}"><img src="${src(ff(k+1))}" alt="" loading="lazy"></button>`).join('');
+const film=n=>{at=(n-1+FN)%FN+1;$('card').innerHTML=`<img src="${src(ff(at))}" alt="Film photograph ${at} by Hyunchae Cheong"><div class="go"><span id="dt">${at} / ${FN}</span><button data-go="-1">Previous</button><button data-go="1">Next</button><button>Close</button></div>`;$('card').dataset.film=1;if(!$('dlg').open)($('dlg').showModal(),speak($('dlg')))};
+$('film').onclick=e=>{const b=e.target.closest('button');if(b)film(+b.dataset.f)};
+$('list').innerHTML=rows([['2026.06.15','60th Anniversary Logo for the Japanese Association of Occupational Therapists','JAOT, visual identity','https://www.jaot.or.jp/member/pickup/detail/1373/'],['2026.06.10','Symposium: Research Environment, Place, and Practice-Based PhDs','Tama Art University Graduate Program','https://graduate.tamabi.ac.jp/en/2026/4337.html'],['2026.02.09','NA (EGO), Narratives of Memory','Galerie Chêne Tokyo, exhibition','https://www.galeriechene.com/jp/exhibitions/2026/2602_three.html'],['2025.12.08','Hachioji Art Festival 2025','Atelier Anthropology, art festival','https://atelier-anthropology.com/hachioji2'],['2024.12.02','Where the First Breeze of Design Touches','Tama Art University TUB, exhibition','https://tub.tamabi.ac.jp/exhibitions/5483/'],['2023.07.07','Keio Design School: New Science, Technology, and Time-Axis Design for Japanese Manufacturing','JSSD, lecture and discussion','https://jssd.jp/8778'],['2022.10.26','Design Anthropology NOW!','Tama Art University TUB, exhibition','https://tub.tamabi.ac.jp/exhibitions/2595/'],['2021.09.18','NA (EGO), Exclusively Personal Stories','3331 Arts Chiyoda, exhibition','https://www.3331.jp/en/schedule/005434.html']]);
+/* 떨림 준비: 짧은 글은 글자마다, 긴 글은 단어마다 나눕니다 */
+/* 언어: lang.js의 번역으로 글을 바꿔 끼웁니다 */
+const LS=['ko','ja'];let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch{}
+const tr=s=>lang==='en'?s:(window.T[s.trim()]||[])[LS.indexOf(lang)]||s,first=new WeakMap(),htm=new WeakMap();
+function speak(root){
+  root.querySelectorAll('[data-h]').forEach(e=>{if(!htm.has(e))htm.set(e,e.innerHTML);e.innerHTML=lang==='en'?htm.get(e):window.H[e.dataset.h][LS.indexOf(lang)];e.querySelectorAll('.uni').forEach(u=>{u.classList.remove('w');delete u.dataset.o;u.textContent=u.querySelector('.sr')?.textContent||u.textContent})});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest('style,script,.w,[data-h],.links,h2.t,.name')?2:1),a=[];while(w.nextNode())a.push(w.currentNode);
+  a.forEach(n=>{if(!n.data.trim())return;if(!first.has(n))first.set(n,n.data);const o=first.get(n),v=tr(o);n.data=v===o?o:v+(/\s$/.test(o)&&lang==='ko'?' ':'')});
+  root.querySelectorAll('.w').forEach(e=>{if(!e.closest('nav,h1'))buru(e)});root.querySelectorAll('[data-h] .uni').forEach(buru);
+}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch{}document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  $('pick').value=l;$('pick').previousElementSibling.textContent={en:'EN',ko:'한',ja:'日'}[l];
+  const y=scrollY;speak($('site'));speak($('detail'));speak($('dlg'));scrollTo({top:y,behavior:'instant'})}
+const buru=el=>{
+  const t=tr(el.dataset.o||el.textContent),one=t.length<16&&!/\s/.test(t.trim())||el.closest('header');
+  el.classList.add('w');el.dataset.o??=t;el.innerHTML=`<span class="sr">${esc(t)}</span><span aria-hidden="true">${(one?[...t]:t.split(/(\s+)/)).map(c=>/^\s+$/.test(c)?' ':`<i style="--x:${(Math.random()*2-1).toFixed(2)};--d:-${(Math.random()*.4).toFixed(2)}s;--a:${one?9:2.5}deg">${esc(c)}</i>`).join('')}</span>`;
+  el.querySelectorAll('i').forEach(i=>{const w=i.getBoundingClientRect().width/parseFloat(getComputedStyle(i).fontSize);if(w)i.style.minWidth=(w+.002).toFixed(3)+'em'});
+};
+addEventListener('touchstart',e=>{const a=e.target.closest('a,.go1,.back,.ext,.links button');if(!a||a.matches('.big'))return;document.querySelectorAll('.tap').forEach(x=>x.classList.remove('tap'));a.classList.add('tap');clearTimeout(a.tapped);a.tapped=setTimeout(()=>a.classList.remove('tap'),1100)},{passive:true});
+document.querySelectorAll('header a,.tile b,.rows a b,.go1,.links a,.uni,footer a').forEach(buru);
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};$('pick').onchange=e=>setLang(e.target.value);setLang(lang);
+/* 지금 보고 있는 메뉴만 검게, 나머지는 회색으로 */
+const ms=[...document.querySelectorAll('.major')],where=()=>{const c=$('site').hidden?ms[0]:scrollY>9&&scrollY+innerHeight>document.documentElement.scrollHeight-40?ms[ms.length-1]:ms.filter(m=>m.getBoundingClientRect().top<innerHeight*.4).pop();document.querySelectorAll('nav a').forEach(a=>c&&a.hash==='#'+c.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',where,{passive:true});where();addEventListener('hashchange',route);
+setTimeout(route,0);
+/* 문의 메일: Web3Forms로 보냅니다. 받는 주소는 페이지 어디에도 나오지 않고, 아래 키만 들어갑니다(공개해도 되는 키). 비워 두면 보내지 않습니다. */
+const FORM_KEY='866e1e51-6fa1-4656-8212-2c31380b12ed';
+$('form').onsubmit=async e=>{e.preventDefault();const f=e.target,said=$('said'),btn=f.querySelector('button');
+  if(!FORM_KEY){said.textContent=tr('This is a design preview, so your message was not sent.');return}
+  if(f.botcheck.checked)return;
+  btn.disabled=true;said.textContent=tr('Sending…');
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'hyunchae.com: '+$('f-name').value.trim(),from_name:'hyunchae.com',name:$('f-name').value.trim(),email:f.email.value.trim(),message:f.message.value,language:lang})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success!==false){f.reset();said.textContent=tr('Thank you. Your message has been sent.')}else throw 0}
+  catch{said.textContent=tr('Sorry, the message could not be sent. Please try again in a moment.')}
+  finally{btn.disabled=false}};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
