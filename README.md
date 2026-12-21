@@ -10,7 +10,7 @@ Portfolio site of Hyunchae Cheong — https://www.hyunchae.com
 - **한** 이 사이트의 사진, 영상, 글, 디자인의 권리는 별도 표기가 없는 한 Hyunchae Cheong(정현채)에게 있습니다. 파일은 사이트 운영을 위해 공개되어 있을 뿐, 재사용을 허락하는 것이 아닙니다. 사용하려면 먼저 문의해 주세요.
 - **日** 本サイトの写真・映像・文章・デザインの権利は、特記がない限りHyunchae Cheong（鄭 呟采）に帰属します。ファイルはサイト運営のために公開しているもので、再利用を許諾するものではありません。ご利用の際は事前にお問い合わせください。
 
-Client works are shown with the permission of, and remain subject to the rights of, their respective clients.
+Rights in client works may also belong to the respective clients.
 클라이언트 작업은 각 클라이언트의 권리에 따릅니다. / クライアントワークは各クライアントの権利に従います。
 
 Contact: https://www.hyunchae.com/#contact
