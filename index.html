@@ -300,12 +300,12 @@ function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch{}document.do
   $('pick').value=l;$('pick').previousElementSibling.textContent={en:'EN',ko:'한',ja:'日'}[l];
   const y=scrollY;speak($('site'));speak($('detail'));speak($('dlg'));document.querySelectorAll('body>footer').forEach(speak);scrollTo({top:y,behavior:'instant'})}
 const buru=el=>{
-  const t=tr(el.dataset.o||el.textContent),one=t.length<16&&!/\s/.test(t.trim())||el.closest('header');
-  el.classList.add('w');el.dataset.o??=t;el.innerHTML=`<span class="sr">${esc(t)}</span><span aria-hidden="true">${(one?[...t]:t.split(/(\s+)/)).map(c=>/^\s+$/.test(c)?' ':`<i style="--x:${(Math.random()*2-1).toFixed(2)};--d:-${(Math.random()*.4).toFixed(2)}s;--a:${one?9:2.5}deg">${esc(c)}</i>`).join('')}</span>`;
+  const o=el.dataset.o??el.textContent,t=tr(o),one=t.length<16&&!/\s/.test(t.trim())||el.closest('header');
+  el.classList.add('w');el.dataset.o=o;el.innerHTML=`<span class="sr">${esc(t)}</span><span aria-hidden="true">${(one?[...t]:t.split(/(\s+)/)).map(c=>/^\s+$/.test(c)?' ':`<i style="--x:${(Math.random()*2-1).toFixed(2)};--d:-${(Math.random()*.4).toFixed(2)}s;--a:${one?9:2.5}deg">${esc(c)}</i>`).join('')}</span>`;
   el.querySelectorAll('i').forEach(i=>{const w=i.getBoundingClientRect().width/parseFloat(getComputedStyle(i).fontSize);if(w)i.style.minWidth=(w+.002).toFixed(3)+'em'});
 };
 addEventListener('touchstart',e=>{const a=e.target.closest('a,.go1,.back,.ext,.links button');if(!a||a.matches('.big'))return;document.querySelectorAll('.tap').forEach(x=>x.classList.remove('tap'));a.classList.add('tap');clearTimeout(a.tapped);a.tapped=setTimeout(()=>a.classList.remove('tap'),1100)},{passive:true});
-document.querySelectorAll('header a,.tile b,.rows a b,.go1,.links a,.uni,footer a').forEach(buru);
+{/* 원문(영어)을 먼저 기억해 두고, 그다음 저장된 언어로 바꿉니다 */const L0=lang;lang='en';document.querySelectorAll('header a,.tile b,.rows a b,.go1,.links a,.uni,footer a').forEach(buru);lang=L0;}
 document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};$('pick').onchange=e=>setLang(e.target.value);setLang(lang);
 /* 지금 보고 있는 메뉴만 검게, 나머지는 회색으로 */
 const ms=[...document.querySelectorAll('.major')],where=()=>{const c=$('site').hidden?ms[0]:scrollY>9&&scrollY+innerHeight>document.documentElement.scrollHeight-40?ms[ms.length-1]:ms.filter(m=>m.getBoundingClientRect().top<innerHeight*.4).pop();document.querySelectorAll('nav a').forEach(a=>c&&a.hash==='#'+c.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
