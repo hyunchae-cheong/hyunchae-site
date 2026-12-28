@@ -15,8 +15,8 @@ window.T = {
 'This is a design preview, so your message was not sent.': ['아직 시안이라 메시지가 전송되지 않았어요.', 'まだ確認用のページのため、メッセージは送信されていません。'], 'Sending…': ['보내는 중…', '送信中…'], 'This site uses cookies to count visits anonymously (Google Analytics).': ['이 사이트는 방문 통계를 익명으로 집계하기 위해 쿠키를 사용합니다(Google Analytics).', 'このサイトでは、アクセス数を匿名で集計するためにCookieを使用しています（Google Analytics）。'], 'Thank you. Your message has been sent.': ['감사합니다. 메시지를 보냈어요.', 'ありがとうございます。メッセージを送信しました。'], 'Sorry, the message could not be sent. Please try again in a moment.': ['죄송해요, 메시지를 보내지 못했어요. 잠시 후 다시 시도해 주세요.', '申し訳ありません。送信できませんでした。しばらくしてから、もう一度お試しください。'],
 
 /* About */
-'I explore how design can create new relationships and possibilities among people, communities, and society.': ['디자인이 사람과 지역, 사회 사이에 어떤 새로운 관계와 가능성을 만들어낼 수 있을지 탐구합니다.', 'デザインは、人と地域、社会のあいだにどんな新しい関係や可能性を生み出せるのか。それを探究しています。'],
-'With a particular interest in social design and social innovation, I approach design practice as a mode of inquiry, through Research through Design and practice-based research.': ['특히 소셜디자인, 그리고 디자인으로 사회에 작은 변화를 만들어가는 일에 관심이 많습니다. 디자인을 통한 연구(Research through Design), 실천 기반 연구처럼, 직접 만들어보면서 질문하고 답을 찾아가는 방식으로 연구하고 있습니다.', 'とくに関心があるのは、ソーシャルデザインとソーシャルイノベーションです。リサーチ・スルー・デザインや実践に基づく研究を軸に、つくること自体を探究の方法としています。'],
+'Hyunchae Cheong explores how design can create new relationships and possibilities among people, communities, and society.': ['디자인이 사람과 지역, 사회 사이에 어떤 새로운 관계와 가능성을 만들어낼 수 있을지 탐구합니다.', 'デザインは、人と地域、社会のあいだにどんな新しい関係や可能性を生み出せるのか。それを探究しています。'],
+'With a particular interest in social design and social innovation, she approaches design practice as a mode of inquiry, through Research through Design and practice-based research.': ['특히 소셜디자인, 그리고 디자인으로 사회에 작은 변화를 만들어가는 일에 관심이 많습니다. 디자인을 통한 연구(Research through Design), 실천 기반 연구처럼, 직접 만들어보면서 질문하고 답을 찾아가는 방식으로 연구하고 있습니다.', 'とくに関心があるのは、ソーシャルデザインとソーシャルイノベーションです。リサーチ・スルー・デザインや実践に基づく研究を軸に、つくること自体を探究の方法としています。'],
 'Experience': ['경력', '経歴'], 'Education': ['학력', '学歴'], 'Exhibitions': ['전시', '展示'],
 '2026.04–present': ['2026.04–현재', '2026.04–現在'],
 'Junior Associate Professor': ['Junior Associate Professor', '専任講師'],
